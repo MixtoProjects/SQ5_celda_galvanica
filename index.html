@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c7b">
+  <title>Celda galvánica · Actividad</title>
+  <meta name="description" content="Identifica las partes de una celda galvánica de zinc y cobre: ánodo, cátodo, puente salino, flujo de electrones y sus reacciones de oxidación y reducción.">
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/celda.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#actividad">Saltar a la actividad</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M12 26V12h16v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="9" y="22" width="6" height="10" rx="1.5" fill="currentColor"/>
+          <rect x="25" y="22" width="6" height="10" rx="1.5" fill="#f6a62e"/>
+          <circle cx="20" cy="12" r="3.4" fill="#f6a62e"/>
+        </svg>
+        <div>
+          <h1>Celda galvánica</h1>
+          <p class="brand-sub">Pila de zinc y cobre · Actividad interactiva</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="cg-solucion" type="button">Ver solución</button>
+        <button class="btn btn-primary" id="cg-comprobar" type="button">
+          Comprobar
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="actividad" tabindex="-1">
+    <div class="wrap content">
+      <section class="resultado" id="cg-resultado" hidden aria-labelledby="res-title" tabindex="-1">
+        <div class="res-cabeza">
+          <p class="res-pct" id="cg-pct"></p>
+          <div>
+            <h2 id="res-title">Resultado</h2>
+            <p class="veredicto" id="cg-veredicto"></p>
+          </div>
+        </div>
+        <ul class="revision" id="cg-revision"></ul>
+      </section>
+
+      <div class="layout">
+        <section class="card lamina" aria-labelledby="lam-title">
+          <div class="board-head">
+            <h2 id="lam-title">Identifica las partes de la pila</h2>
+            <p class="instr">
+              Arrastra cada etiqueta a su recuadro, o tócala y luego toca el recuadro. Para el sentido del flujo de electrones, elige la flecha.
+              Al terminar, presiona <b>Comprobar</b>.
+            </p>
+          </div>
+
+          <div class="diagrama-wrap">
+            <div class="diagrama" id="cg-diagrama">
+              <svg id="cg-svg" viewBox="0 0 1200 850" role="img" aria-label="Celda galvánica: dos vasos con disoluciones unidas por un puente salino; en cada vaso una barra de metal conectada por un cable a un voltímetro.">
+                <defs>
+                  <linearGradient id="gZn" x1="0" x2="1">
+                    <stop offset="0" stop-color="#6b7280"/><stop offset=".45" stop-color="#d1d5db"/><stop offset="1" stop-color="#4b5563"/>
+                  </linearGradient>
+                  <linearGradient id="gCu" x1="0" x2="1">
+                    <stop offset="0" stop-color="#9a4a1f"/><stop offset=".45" stop-color="#e59a62"/><stop offset="1" stop-color="#7c3a17"/>
+                  </linearGradient>
+                  <linearGradient id="gAzul" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3b82f6" stop-opacity=".55"/><stop offset="1" stop-color="#1d4ed8" stop-opacity=".75"/>
+                  </linearGradient>
+                  <linearGradient id="gClaro" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#cbd5e1" stop-opacity=".16"/><stop offset="1" stop-color="#cbd5e1" stop-opacity=".3"/>
+                  </linearGradient>
+                  <marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M0 0L10 5L0 10z" fill="#f6a62e"/>
+                  </marker>
+                </defs>
+
+                <!-- líneas que unen cada recuadro con su parte (las dibuja el programa) -->
+                <g id="cg-guias" class="guias"></g>
+
+                <!-- cable -->
+                <path id="cg-cable" class="cable" d="M330 190 V120 H870 V190"/>
+                <g id="cg-electrones"></g>
+
+                <!-- flechas del flujo de electrones -->
+                <g id="cg-flechas" class="flechas">
+                  <line x1="400" y1="75" x2="520" y2="75"/>
+                  <line x1="680" y1="75" x2="800" y2="75"/>
+                </g>
+
+                <!-- voltímetro -->
+                <g class="voltimetro">
+                  <circle cx="600" cy="120" r="44"/>
+                  <path class="escala" d="M570 110 A34 34 0 0 1 630 110"/>
+                  <line id="cg-aguja" class="aguja" x1="600" y1="132" x2="600" y2="92"/>
+                  <circle cx="600" cy="132" r="4" class="eje"/>
+                  <text x="600" y="152" id="cg-lectura" class="lectura">V</text>
+                </g>
+
+                <!-- vaso izquierdo -->
+                <path class="liquido claro" id="cg-liq-zn" d="M234 380 H496 V600 Q496 616 480 616 H250 Q234 616 234 600 Z"/>
+                <rect id="cg-zn" class="electrodo" x="310" y="180" width="40" height="390" rx="4" fill="url(#gZn)"/>
+                <path class="velo claro" d="M234 380 H496 V600 Q496 616 480 616 H250 Q234 616 234 600 Z"/>
+                <path class="vidrio" d="M230 296 V600 Q230 620 250 620 H480 Q500 620 500 600 V296"/>
+
+                <!-- vaso derecho -->
+                <path class="liquido azul" id="cg-liq-cu" d="M704 380 H966 V600 Q966 616 950 616 H720 Q704 616 704 600 Z"/>
+                <rect id="cg-cu" class="electrodo" x="850" y="180" width="40" height="390" rx="4" fill="url(#gCu)"/>
+                <path class="velo azul" id="cg-velo-cu" d="M704 380 H966 V600 Q966 616 950 616 H720 Q704 616 704 600 Z"/>
+                <path class="vidrio" d="M700 296 V600 Q700 620 720 620 H950 Q970 620 970 600 V296"/>
+
+                <!-- iones (animación) -->
+                <g id="cg-iones"></g>
+
+                <!-- puente salino -->
+                <path id="cg-puente" class="puente" d="M430 480 V240 Q430 225 445 225 H755 Q770 225 770 240 V480"/>
+                <path class="puente-gel" d="M430 480 V240 Q430 225 445 225 H755 Q770 225 770 240 V480"/>
+                <g id="cg-iones-puente"></g>
+
+                <!-- números (en pantallas chicas los recuadros van en lista) -->
+                <g id="cg-marcas" class="marcas"></g>
+              </svg>
+
+              <div class="huecos" id="cg-huecos"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card banco" aria-labelledby="banco-title">
+          <h2 id="banco-title">Etiquetas</h2>
+          <p class="note">Sobran dos reacciones: elige bien.</p>
+          <div id="cg-banco"></div>
+          <button class="btn btn-ghost-dark reiniciar" id="cg-reiniciar" type="button">Empezar de nuevo</button>
+        </aside>
+      </div>
+
+      <section class="card funciona" id="cg-funciona" aria-labelledby="fun-title">
+        <div class="fun-cabeza">
+          <h2 id="fun-title">La pila en funcionamiento</h2>
+          <button class="btn btn-secondary" id="cg-animar" type="button" disabled aria-pressed="false">Ver cómo funciona</button>
+        </div>
+        <p class="note" id="cg-fun-nota">Se desbloquea cuando completes la actividad (o con Ver solución).</p>
+        <div class="explicacion" id="cg-explicacion" hidden>
+          <ol>
+            <li><b>Ánodo (−):</b> el zinc se oxida. Cada átomo pierde 2 electrones y pasa a la disolución como ion Zn²⁺, así que la barra de zinc se va gastando.</li>
+            <li><b>Cable:</b> los electrones viajan del zinc al cobre. El voltímetro marca unos 1.10 V.</li>
+            <li><b>Cátodo (+):</b> los iones Cu²⁺ de la disolución toman 2 electrones y se depositan como cobre metálico. La barra de cobre crece y el azul de la disolución se aclara.</li>
+            <li><b>Puente salino:</b> mantiene las cargas equilibradas. Los iones negativos van hacia el ánodo y los positivos hacia el cátodo.</li>
+          </ol>
+          <ul class="leyenda" aria-label="Símbolos de la animación">
+            <li><i class="sim e"></i> electrón</li>
+            <li><i class="sim zn"></i> Zn²⁺</li>
+            <li><i class="sim cu"></i> Cu²⁺</li>
+            <li><i class="sim an"></i> ion negativo del puente</li>
+            <li><i class="sim cat"></i> ion positivo del puente</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Celda de Daniell: Zn | ZnSO₄ ‖ CuSO₄ | Cu (1.10 V en condiciones estándar).</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="cg-toast" role="status"></div>
+</body>
+</html>
